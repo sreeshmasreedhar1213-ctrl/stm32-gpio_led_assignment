@@ -1,0 +1,5 @@
+../Src/main.c:40:13:delay_ms	3
+../Src/main.c:56:13:Button_Init	1
+../Src/main.c:74:13:LED_Init	1
+../Src/main.c:95:13:check_button_and_toggle	4
+../Src/main.c:110:5:main	1

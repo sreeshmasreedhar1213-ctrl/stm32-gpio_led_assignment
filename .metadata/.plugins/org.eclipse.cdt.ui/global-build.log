@@ -1,0 +1,103 @@
+00:44:35 **** Incremental Build of configuration Debug for project GPIO_Led ****
+make -j4 all 
+arm-none-eabi-gcc -o "GPIO_Led.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\ashwi\OneDrive\Desktop\stm32 gpio_led_assignment\GPIO_Led\STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="GPIO_Led.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: ./Src/main.o: in function `Button_Init':
+C:/Users/ashwi/OneDrive/Desktop/stm32 gpio_led_assignment/GPIO_Led/Debug/../Src/main.c:66:(.text.Button_Init+0x1e): undefined reference to `GPIO_PeriClockControl'
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: (GPIO_PeriClockControl): Unknown destination type (ARM/Thumb) in ./Src/main.o
+C:/Users/ashwi/OneDrive/Desktop/stm32 gpio_led_assignment/GPIO_Led/Debug/../Src/main.c:66:(.text.Button_Init+0x1e): dangerous relocation: unsupported relocation
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: C:/Users/ashwi/OneDrive/Desktop/stm32 gpio_led_assignment/GPIO_Led/Debug/../Src/main.c:67:(.text.Button_Init+0x26): undefined reference to `GPIO_Init'
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: (GPIO_Init): Unknown destination type (ARM/Thumb) in ./Src/main.o
+C:/Users/ashwi/OneDrive/Desktop/stm32 gpio_led_assignment/GPIO_Led/Debug/../Src/main.c:67:(.text.Button_Init+0x26): dangerous relocation: unsupported relocation
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: ./Src/main.o: in function `LED_Init':
+C:/Users/ashwi/OneDrive/Desktop/stm32 gpio_led_assignment/GPIO_Led/Debug/../Src/main.c:85:(.text.LED_Init+0x28): undefined reference to `GPIO_PeriClockControl'
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: (GPIO_PeriClockControl): Unknown destination type (ARM/Thumb) in ./Src/main.o
+C:/Users/ashwi/OneDrive/Desktop/stm32 gpio_led_assignment/GPIO_Led/Debug/../Src/main.c:85:(.text.LED_Init+0x28): dangerous relocation: unsupported relocation
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: C:/Users/ashwi/OneDrive/Desktop/stm32 gpio_led_assignment/GPIO_Led/Debug/../Src/main.c:86:(.text.LED_Init+0x32): undefined reference to `GPIO_Init'
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: (GPIO_Init): Unknown destination type (ARM/Thumb) in ./Src/main.o
+C:/Users/ashwi/OneDrive/Desktop/stm32 gpio_led_assignment/GPIO_Led/Debug/../Src/main.c:86:(.text.LED_Init+0x32): dangerous relocation: unsupported relocation
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: ./Src/main.o: in function `check_button_and_toggle':
+C:/Users/ashwi/OneDrive/Desktop/stm32 gpio_led_assignment/GPIO_Led/Debug/../Src/main.c:97:(.text.check_button_and_toggle+0xc): undefined reference to `GPIO_ReadFromInputPin'
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: (GPIO_ReadFromInputPin): Unknown destination type (ARM/Thumb) in ./Src/main.o
+C:/Users/ashwi/OneDrive/Desktop/stm32 gpio_led_assignment/GPIO_Led/Debug/../Src/main.c:97:(.text.check_button_and_toggle+0xc): dangerous relocation: unsupported relocation
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: C:/Users/ashwi/OneDrive/Desktop/stm32 gpio_led_assignment/GPIO_Led/Debug/../Src/main.c:102:(.text.check_button_and_toggle+0x2c): undefined reference to `GPIO_ReadFromInputPin'
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: (GPIO_ReadFromInputPin): Unknown destination type (ARM/Thumb) in ./Src/main.o
+C:/Users/ashwi/OneDrive/Desktop/stm32 gpio_led_assignment/GPIO_Led/Debug/../Src/main.c:102:(.text.check_button_and_toggle+0x2c): dangerous relocation: unsupported relocation
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: C:/Users/ashwi/OneDrive/Desktop/stm32 gpio_led_assignment/GPIO_Led/Debug/../Src/main.c:104:(.text.check_button_and_toggle+0x3a): undefined reference to `GPIO_ToggleOutputPin'
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: (GPIO_ToggleOutputPin): Unknown destination type (ARM/Thumb) in ./Src/main.o
+C:/Users/ashwi/OneDrive/Desktop/stm32 gpio_led_assignment/GPIO_Led/Debug/../Src/main.c:104:(.text.check_button_and_toggle+0x3a): dangerous relocation: unsupported relocation
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: ./Src/main.o: in function `main':
+C:/Users/ashwi/OneDrive/Desktop/stm32 gpio_led_assignment/GPIO_Led/Debug/../Src/main.c:119:(.text.main+0x28): undefined reference to `GPIO_WriteToOutputPin'
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: (GPIO_WriteToOutputPin): Unknown destination type (ARM/Thumb) in ./Src/main.o
+C:/Users/ashwi/OneDrive/Desktop/stm32 gpio_led_assignment/GPIO_Led/Debug/../Src/main.c:119:(.text.main+0x28): dangerous relocation: unsupported relocation
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: C:/Users/ashwi/OneDrive/Desktop/stm32 gpio_led_assignment/GPIO_Led/Debug/../Src/main.c:120:(.text.main+0x32): undefined reference to `GPIO_WriteToOutputPin'
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: (GPIO_WriteToOutputPin): Unknown destination type (ARM/Thumb) in ./Src/main.o
+C:/Users/ashwi/OneDrive/Desktop/stm32 gpio_led_assignment/GPIO_Led/Debug/../Src/main.c:120:(.text.main+0x32): dangerous relocation: unsupported relocation
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: C:/Users/ashwi/OneDrive/Desktop/stm32 gpio_led_assignment/GPIO_Led/Debug/../Src/main.c:121:(.text.main+0x3c): undefined reference to `GPIO_WriteToOutputPin'
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: (GPIO_WriteToOutputPin): Unknown destination type (ARM/Thumb) in ./Src/main.o
+C:/Users/ashwi/OneDrive/Desktop/stm32 gpio_led_assignment/GPIO_Led/Debug/../Src/main.c:121:(.text.main+0x3c): dangerous relocation: unsupported relocation
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: C:/Users/ashwi/OneDrive/Desktop/stm32 gpio_led_assignment/GPIO_Led/Debug/../Src/main.c:136:(.text.main+0x52): undefined reference to `GPIO_WriteToOutputPin'
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: (GPIO_WriteToOutputPin): Unknown destination type (ARM/Thumb) in ./Src/main.o
+C:/Users/ashwi/OneDrive/Desktop/stm32 gpio_led_assignment/GPIO_Led/Debug/../Src/main.c:136:(.text.main+0x52): dangerous relocation: unsupported relocation
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: C:/Users/ashwi/OneDrive/Desktop/stm32 gpio_led_assignment/GPIO_Led/Debug/../Src/main.c:137:(.text.main+0x5c): undefined reference to `GPIO_WriteToOutputPin'
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: (GPIO_WriteToOutputPin): Unknown destination type (ARM/Thumb) in ./Src/main.o
+C:/Users/ashwi/OneDrive/Desktop/stm32 gpio_led_assignment/GPIO_Led/Debug/../Src/main.c:137:(.text.main+0x5c): dangerous relocation: unsupported relocation
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: ./Src/main.o:C:/Users/ashwi/OneDrive/Desktop/stm32 gpio_led_assignment/GPIO_Led/Debug/../Src/main.c:142: more undefined references to `GPIO_WriteToOutputPin' follow
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: (GPIO_WriteToOutputPin): Unknown destination type (ARM/Thumb) in ./Src/main.o
+./Src/main.o: in function `main':
+C:/Users/ashwi/OneDrive/Desktop/stm32 gpio_led_assignment/GPIO_Led/Debug/../Src/main.c:142:(.text.main+0x74): dangerous relocation: unsupported relocation
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/bin/ld.exe: (GPIO_WriteToOutputPin): Unknown destination type (ARM/Thumb) in ./Src/main.o
+C:/Users/ashwi/OneDrive/Desktop/stm32 gpio_led_assignment/GPIO_Led/Debug/../Src/main.c:143:(.text.main+0x7e): dangerous relocation: unsupported relocation
+collect2.exe: error: ld returned 1 exit status
+make: *** [makefile:63: GPIO_Led.elf] Error 1
+"make -j4 all" terminated with exit code 2. Build might be incomplete.
+00:56:52 **** Clean-only build of configuration Debug for project GPIO_Led ****
+make -j4 clean 
+rm -rf ./Startup/startup_stm32f401retx.d ./Startup/startup_stm32f401retx.o
+rm -rf ./Src/main.cyclo ./Src/main.d ./Src/main.o ./Src/main.su ./Src/syscalls.cyclo ./Src/syscalls.d ./Src/syscalls.o ./Src/syscalls.su ./Src/sysmem.cyclo ./Src/sysmem.d ./Src/sysmem.o ./Src/sysmem.su
+rm -rf GPIO_Led.elf GPIO_Led.list GPIO_Led.map default.size.stdout
+ 
+00:56:53 **** Clean-only build of configuration Debug for project GPIO_Led ****
+make -j4 clean 
+rm -rf ./Startup/startup_stm32f401retx.d ./Startup/startup_stm32f401retx.o
+rm -rf ./Src/main.cyclo ./Src/main.d ./Src/main.o ./Src/main.su ./Src/syscalls.cyclo ./Src/syscalls.d ./Src/syscalls.o ./Src/syscalls.su ./Src/sysmem.cyclo ./Src/sysmem.d ./Src/sysmem.o ./Src/sysmem.su
+rm -rf GPIO_Led.elf GPIO_Led.list GPIO_Led.map default.size.stdout
+ 
+00:56:54 **** Build of configuration Debug for project GPIO_Led ****
+make -j4 all 
+arm-none-eabi-gcc -mcpu=cortex-m4 -g3 -DDEBUG -c -x assembler-with-cpp -MMD -MP -MF"Startup/startup_stm32f401retx.d" -MT"Startup/startup_stm32f401retx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Startup/startup_stm32f401retx.o" "../Startup/startup_stm32f401retx.s"
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc "../Src/syscalls.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/syscalls.d" -MT"Src/syscalls.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/syscalls.o"
+arm-none-eabi-gcc "../Src/sysmem.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/sysmem.d" -MT"Src/sysmem.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/sysmem.o"
+arm-none-eabi-gcc "../Drivers/src/stm32f401xx_gpio_driver.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_F401RE -DSTM32 -DSTM32F401RETx -DSTM32F4 -c -I../Inc -I../Drivers/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Drivers/src/stm32f401xx_gpio_driver.d" -MT"Drivers/src/stm32f401xx_gpio_driver.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Drivers/src/stm32f401xx_gpio_driver.o"
+arm-none-eabi-gcc -o "GPIO_Led.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\ashwi\OneDrive\Desktop\stm32 gpio_led_assignment\GPIO_Led\STM32F401RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="GPIO_Led.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: GPIO_Led.elf
+ 
+arm-none-eabi-size  GPIO_Led.elf 
+arm-none-eabi-objdump -h -S GPIO_Led.elf  > "GPIO_Led.list"
+   text	   data	    bss	    dec	    hex	filename
+   1920	      0	   1568	   3488	    da0	GPIO_Led.elf
+Finished building: default.size.stdout
+ 
+Finished building: GPIO_Led.list
+ 
+00:57:04 **** Incremental Build of configuration Debug for project GPIO_Led ****
+make -j4 all 
+arm-none-eabi-size  GPIO_Led.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1920	      0	   1568	   3488	    da0	GPIO_Led.elf
+Finished building: default.size.stdout
+ 
+01:01:26 **** Incremental Build of configuration Debug for project GPIO_Led ****
+make -j4 all 
+arm-none-eabi-size  GPIO_Led.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1920	      0	   1568	   3488	    da0	GPIO_Led.elf
+Finished building: default.size.stdout
+ 
+01:12:39 **** Incremental Build of configuration Debug for project GPIO_Led ****
+make -j4 all 
+arm-none-eabi-size  GPIO_Led.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1920	      0	   1568	   3488	    da0	GPIO_Led.elf
+Finished building: default.size.stdout
+ 

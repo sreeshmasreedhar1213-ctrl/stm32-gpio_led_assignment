@@ -1,0 +1,1030 @@
+
+GPIO_Led.elf:     file format elf32-littlearm
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .isr_vector   00000194  08000000  08000000  00001000  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  1 .text         000005e4  08000194  08000194  00001194  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .rodata       00000000  08000778  08000780  00001780  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  3 .ARM.extab    00000000  08000778  08000778  00001780  2**0
+                  CONTENTS, READONLY
+  4 .ARM          00000000  08000778  08000778  00001780  2**0
+                  CONTENTS, READONLY
+  5 .preinit_array 00000000  08000778  08000780  00001780  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  6 .init_array   00000004  08000778  08000778  00001778  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  7 .fini_array   00000004  0800077c  0800077c  0000177c  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  8 .data         00000000  20000000  20000000  00001780  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  9 .bss          0000001c  20000000  08000780  00002000  2**2
+                  ALLOC
+ 10 ._user_heap_stack 00000604  2000001c  08000780  0000201c  2**0
+                  ALLOC
+ 11 .ARM.attributes 00000030  00000000  00000000  00001780  2**0
+                  CONTENTS, READONLY
+ 12 .debug_info   000008a3  00000000  00000000  000017b0  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 13 .debug_abbrev 000002a2  00000000  00000000  00002053  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 14 .debug_aranges 000000c0  00000000  00000000  000022f8  2**3
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 15 .debug_rnglists 00000085  00000000  00000000  000023b8  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 16 .debug_macro  00001233  00000000  00000000  0000243d  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 17 .debug_line   00000cb7  00000000  00000000  00003670  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 18 .debug_str    00004a2d  00000000  00000000  00004327  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 19 .comment      00000043  00000000  00000000  00008d54  2**0
+                  CONTENTS, READONLY
+ 20 .debug_frame  0000021c  00000000  00000000  00008d98  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 21 .debug_line_str 0000006c  00000000  00000000  00008fb4  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+
+Disassembly of section .text:
+
+08000194 <__do_global_dtors_aux>:
+ 8000194:	b510      	push	{r4, lr}
+ 8000196:	4c05      	ldr	r4, [pc, #20]	@ (80001ac <__do_global_dtors_aux+0x18>)
+ 8000198:	7823      	ldrb	r3, [r4, #0]
+ 800019a:	b933      	cbnz	r3, 80001aa <__do_global_dtors_aux+0x16>
+ 800019c:	4b04      	ldr	r3, [pc, #16]	@ (80001b0 <__do_global_dtors_aux+0x1c>)
+ 800019e:	b113      	cbz	r3, 80001a6 <__do_global_dtors_aux+0x12>
+ 80001a0:	4804      	ldr	r0, [pc, #16]	@ (80001b4 <__do_global_dtors_aux+0x20>)
+ 80001a2:	f3af 8000 	nop.w
+ 80001a6:	2301      	movs	r3, #1
+ 80001a8:	7023      	strb	r3, [r4, #0]
+ 80001aa:	bd10      	pop	{r4, pc}
+ 80001ac:	20000000 	.word	0x20000000
+ 80001b0:	00000000 	.word	0x00000000
+ 80001b4:	08000760 	.word	0x08000760
+
+080001b8 <frame_dummy>:
+ 80001b8:	b508      	push	{r3, lr}
+ 80001ba:	4b03      	ldr	r3, [pc, #12]	@ (80001c8 <frame_dummy+0x10>)
+ 80001bc:	b11b      	cbz	r3, 80001c6 <frame_dummy+0xe>
+ 80001be:	4903      	ldr	r1, [pc, #12]	@ (80001cc <frame_dummy+0x14>)
+ 80001c0:	4803      	ldr	r0, [pc, #12]	@ (80001d0 <frame_dummy+0x18>)
+ 80001c2:	f3af 8000 	nop.w
+ 80001c6:	bd08      	pop	{r3, pc}
+ 80001c8:	00000000 	.word	0x00000000
+ 80001cc:	20000004 	.word	0x20000004
+ 80001d0:	08000760 	.word	0x08000760
+
+080001d4 <GPIO_PeriClockControl>:
+ * Turns the AHB1 bus clock for the given GPIO port ON or OFF.
+ * A peripheral's registers cannot be configured until its clock is enabled -
+ * that's why this must be called before GPIO_Init().
+ * -------------------------------------------------------------------------- */
+void GPIO_PeriClockControl(GPIO_RegDef_t *pGPIOx, uint8_t EnOrDi)
+{
+ 80001d4:	b480      	push	{r7}
+ 80001d6:	b083      	sub	sp, #12
+ 80001d8:	af00      	add	r7, sp, #0
+ 80001da:	6078      	str	r0, [r7, #4]
+ 80001dc:	460b      	mov	r3, r1
+ 80001de:	70fb      	strb	r3, [r7, #3]
+    if (EnOrDi == ENABLE)
+ 80001e0:	78fb      	ldrb	r3, [r7, #3]
+ 80001e2:	2b01      	cmp	r3, #1
+ 80001e4:	d141      	bne.n	800026a <GPIO_PeriClockControl+0x96>
+    {
+        if (pGPIOx == GPIOA)      { GPIOA_PCLK_EN(); }
+ 80001e6:	687b      	ldr	r3, [r7, #4]
+ 80001e8:	4a43      	ldr	r2, [pc, #268]	@ (80002f8 <GPIO_PeriClockControl+0x124>)
+ 80001ea:	4293      	cmp	r3, r2
+ 80001ec:	d106      	bne.n	80001fc <GPIO_PeriClockControl+0x28>
+ 80001ee:	4b43      	ldr	r3, [pc, #268]	@ (80002fc <GPIO_PeriClockControl+0x128>)
+ 80001f0:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 80001f2:	4a42      	ldr	r2, [pc, #264]	@ (80002fc <GPIO_PeriClockControl+0x128>)
+ 80001f4:	f043 0301 	orr.w	r3, r3, #1
+ 80001f8:	6313      	str	r3, [r2, #48]	@ 0x30
+        else if (pGPIOx == GPIOC) { GPIOC_PCLK_DI(); }
+        else if (pGPIOx == GPIOD) { GPIOD_PCLK_DI(); }
+        else if (pGPIOx == GPIOE) { GPIOE_PCLK_DI(); }
+        else if (pGPIOx == GPIOH) { GPIOH_PCLK_DI(); }
+    }
+}
+ 80001fa:	e077      	b.n	80002ec <GPIO_PeriClockControl+0x118>
+        else if (pGPIOx == GPIOB) { GPIOB_PCLK_EN(); }
+ 80001fc:	687b      	ldr	r3, [r7, #4]
+ 80001fe:	4a40      	ldr	r2, [pc, #256]	@ (8000300 <GPIO_PeriClockControl+0x12c>)
+ 8000200:	4293      	cmp	r3, r2
+ 8000202:	d106      	bne.n	8000212 <GPIO_PeriClockControl+0x3e>
+ 8000204:	4b3d      	ldr	r3, [pc, #244]	@ (80002fc <GPIO_PeriClockControl+0x128>)
+ 8000206:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 8000208:	4a3c      	ldr	r2, [pc, #240]	@ (80002fc <GPIO_PeriClockControl+0x128>)
+ 800020a:	f043 0302 	orr.w	r3, r3, #2
+ 800020e:	6313      	str	r3, [r2, #48]	@ 0x30
+}
+ 8000210:	e06c      	b.n	80002ec <GPIO_PeriClockControl+0x118>
+        else if (pGPIOx == GPIOC) { GPIOC_PCLK_EN(); }
+ 8000212:	687b      	ldr	r3, [r7, #4]
+ 8000214:	4a3b      	ldr	r2, [pc, #236]	@ (8000304 <GPIO_PeriClockControl+0x130>)
+ 8000216:	4293      	cmp	r3, r2
+ 8000218:	d106      	bne.n	8000228 <GPIO_PeriClockControl+0x54>
+ 800021a:	4b38      	ldr	r3, [pc, #224]	@ (80002fc <GPIO_PeriClockControl+0x128>)
+ 800021c:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 800021e:	4a37      	ldr	r2, [pc, #220]	@ (80002fc <GPIO_PeriClockControl+0x128>)
+ 8000220:	f043 0304 	orr.w	r3, r3, #4
+ 8000224:	6313      	str	r3, [r2, #48]	@ 0x30
+}
+ 8000226:	e061      	b.n	80002ec <GPIO_PeriClockControl+0x118>
+        else if (pGPIOx == GPIOD) { GPIOD_PCLK_EN(); }
+ 8000228:	687b      	ldr	r3, [r7, #4]
+ 800022a:	4a37      	ldr	r2, [pc, #220]	@ (8000308 <GPIO_PeriClockControl+0x134>)
+ 800022c:	4293      	cmp	r3, r2
+ 800022e:	d106      	bne.n	800023e <GPIO_PeriClockControl+0x6a>
+ 8000230:	4b32      	ldr	r3, [pc, #200]	@ (80002fc <GPIO_PeriClockControl+0x128>)
+ 8000232:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 8000234:	4a31      	ldr	r2, [pc, #196]	@ (80002fc <GPIO_PeriClockControl+0x128>)
+ 8000236:	f043 0308 	orr.w	r3, r3, #8
+ 800023a:	6313      	str	r3, [r2, #48]	@ 0x30
+}
+ 800023c:	e056      	b.n	80002ec <GPIO_PeriClockControl+0x118>
+        else if (pGPIOx == GPIOE) { GPIOE_PCLK_EN(); }
+ 800023e:	687b      	ldr	r3, [r7, #4]
+ 8000240:	4a32      	ldr	r2, [pc, #200]	@ (800030c <GPIO_PeriClockControl+0x138>)
+ 8000242:	4293      	cmp	r3, r2
+ 8000244:	d106      	bne.n	8000254 <GPIO_PeriClockControl+0x80>
+ 8000246:	4b2d      	ldr	r3, [pc, #180]	@ (80002fc <GPIO_PeriClockControl+0x128>)
+ 8000248:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 800024a:	4a2c      	ldr	r2, [pc, #176]	@ (80002fc <GPIO_PeriClockControl+0x128>)
+ 800024c:	f043 0310 	orr.w	r3, r3, #16
+ 8000250:	6313      	str	r3, [r2, #48]	@ 0x30
+}
+ 8000252:	e04b      	b.n	80002ec <GPIO_PeriClockControl+0x118>
+        else if (pGPIOx == GPIOH) { GPIOH_PCLK_EN(); }
+ 8000254:	687b      	ldr	r3, [r7, #4]
+ 8000256:	4a2e      	ldr	r2, [pc, #184]	@ (8000310 <GPIO_PeriClockControl+0x13c>)
+ 8000258:	4293      	cmp	r3, r2
+ 800025a:	d147      	bne.n	80002ec <GPIO_PeriClockControl+0x118>
+ 800025c:	4b27      	ldr	r3, [pc, #156]	@ (80002fc <GPIO_PeriClockControl+0x128>)
+ 800025e:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 8000260:	4a26      	ldr	r2, [pc, #152]	@ (80002fc <GPIO_PeriClockControl+0x128>)
+ 8000262:	f043 0380 	orr.w	r3, r3, #128	@ 0x80
+ 8000266:	6313      	str	r3, [r2, #48]	@ 0x30
+}
+ 8000268:	e040      	b.n	80002ec <GPIO_PeriClockControl+0x118>
+        if (pGPIOx == GPIOA)      { GPIOA_PCLK_DI(); }
+ 800026a:	687b      	ldr	r3, [r7, #4]
+ 800026c:	4a22      	ldr	r2, [pc, #136]	@ (80002f8 <GPIO_PeriClockControl+0x124>)
+ 800026e:	4293      	cmp	r3, r2
+ 8000270:	d106      	bne.n	8000280 <GPIO_PeriClockControl+0xac>
+ 8000272:	4b22      	ldr	r3, [pc, #136]	@ (80002fc <GPIO_PeriClockControl+0x128>)
+ 8000274:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 8000276:	4a21      	ldr	r2, [pc, #132]	@ (80002fc <GPIO_PeriClockControl+0x128>)
+ 8000278:	f023 0301 	bic.w	r3, r3, #1
+ 800027c:	6313      	str	r3, [r2, #48]	@ 0x30
+}
+ 800027e:	e035      	b.n	80002ec <GPIO_PeriClockControl+0x118>
+        else if (pGPIOx == GPIOB) { GPIOB_PCLK_DI(); }
+ 8000280:	687b      	ldr	r3, [r7, #4]
+ 8000282:	4a1f      	ldr	r2, [pc, #124]	@ (8000300 <GPIO_PeriClockControl+0x12c>)
+ 8000284:	4293      	cmp	r3, r2
+ 8000286:	d106      	bne.n	8000296 <GPIO_PeriClockControl+0xc2>
+ 8000288:	4b1c      	ldr	r3, [pc, #112]	@ (80002fc <GPIO_PeriClockControl+0x128>)
+ 800028a:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 800028c:	4a1b      	ldr	r2, [pc, #108]	@ (80002fc <GPIO_PeriClockControl+0x128>)
+ 800028e:	f023 0302 	bic.w	r3, r3, #2
+ 8000292:	6313      	str	r3, [r2, #48]	@ 0x30
+}
+ 8000294:	e02a      	b.n	80002ec <GPIO_PeriClockControl+0x118>
+        else if (pGPIOx == GPIOC) { GPIOC_PCLK_DI(); }
+ 8000296:	687b      	ldr	r3, [r7, #4]
+ 8000298:	4a1a      	ldr	r2, [pc, #104]	@ (8000304 <GPIO_PeriClockControl+0x130>)
+ 800029a:	4293      	cmp	r3, r2
+ 800029c:	d106      	bne.n	80002ac <GPIO_PeriClockControl+0xd8>
+ 800029e:	4b17      	ldr	r3, [pc, #92]	@ (80002fc <GPIO_PeriClockControl+0x128>)
+ 80002a0:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 80002a2:	4a16      	ldr	r2, [pc, #88]	@ (80002fc <GPIO_PeriClockControl+0x128>)
+ 80002a4:	f023 0304 	bic.w	r3, r3, #4
+ 80002a8:	6313      	str	r3, [r2, #48]	@ 0x30
+}
+ 80002aa:	e01f      	b.n	80002ec <GPIO_PeriClockControl+0x118>
+        else if (pGPIOx == GPIOD) { GPIOD_PCLK_DI(); }
+ 80002ac:	687b      	ldr	r3, [r7, #4]
+ 80002ae:	4a16      	ldr	r2, [pc, #88]	@ (8000308 <GPIO_PeriClockControl+0x134>)
+ 80002b0:	4293      	cmp	r3, r2
+ 80002b2:	d106      	bne.n	80002c2 <GPIO_PeriClockControl+0xee>
+ 80002b4:	4b11      	ldr	r3, [pc, #68]	@ (80002fc <GPIO_PeriClockControl+0x128>)
+ 80002b6:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 80002b8:	4a10      	ldr	r2, [pc, #64]	@ (80002fc <GPIO_PeriClockControl+0x128>)
+ 80002ba:	f023 0308 	bic.w	r3, r3, #8
+ 80002be:	6313      	str	r3, [r2, #48]	@ 0x30
+}
+ 80002c0:	e014      	b.n	80002ec <GPIO_PeriClockControl+0x118>
+        else if (pGPIOx == GPIOE) { GPIOE_PCLK_DI(); }
+ 80002c2:	687b      	ldr	r3, [r7, #4]
+ 80002c4:	4a11      	ldr	r2, [pc, #68]	@ (800030c <GPIO_PeriClockControl+0x138>)
+ 80002c6:	4293      	cmp	r3, r2
+ 80002c8:	d106      	bne.n	80002d8 <GPIO_PeriClockControl+0x104>
+ 80002ca:	4b0c      	ldr	r3, [pc, #48]	@ (80002fc <GPIO_PeriClockControl+0x128>)
+ 80002cc:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 80002ce:	4a0b      	ldr	r2, [pc, #44]	@ (80002fc <GPIO_PeriClockControl+0x128>)
+ 80002d0:	f023 0310 	bic.w	r3, r3, #16
+ 80002d4:	6313      	str	r3, [r2, #48]	@ 0x30
+}
+ 80002d6:	e009      	b.n	80002ec <GPIO_PeriClockControl+0x118>
+        else if (pGPIOx == GPIOH) { GPIOH_PCLK_DI(); }
+ 80002d8:	687b      	ldr	r3, [r7, #4]
+ 80002da:	4a0d      	ldr	r2, [pc, #52]	@ (8000310 <GPIO_PeriClockControl+0x13c>)
+ 80002dc:	4293      	cmp	r3, r2
+ 80002de:	d105      	bne.n	80002ec <GPIO_PeriClockControl+0x118>
+ 80002e0:	4b06      	ldr	r3, [pc, #24]	@ (80002fc <GPIO_PeriClockControl+0x128>)
+ 80002e2:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 80002e4:	4a05      	ldr	r2, [pc, #20]	@ (80002fc <GPIO_PeriClockControl+0x128>)
+ 80002e6:	f023 0380 	bic.w	r3, r3, #128	@ 0x80
+ 80002ea:	6313      	str	r3, [r2, #48]	@ 0x30
+}
+ 80002ec:	bf00      	nop
+ 80002ee:	370c      	adds	r7, #12
+ 80002f0:	46bd      	mov	sp, r7
+ 80002f2:	f85d 7b04 	ldr.w	r7, [sp], #4
+ 80002f6:	4770      	bx	lr
+ 80002f8:	40020000 	.word	0x40020000
+ 80002fc:	40023800 	.word	0x40023800
+ 8000300:	40020400 	.word	0x40020400
+ 8000304:	40020800 	.word	0x40020800
+ 8000308:	40020c00 	.word	0x40020c00
+ 800030c:	40021000 	.word	0x40021000
+ 8000310:	40021c00 	.word	0x40021c00
+
+08000314 <GPIO_Init>:
+ * bits per pin. The pattern is always the same:
+ *   1) clear the bits belonging to this pin (AND with ~mask)
+ *   2) OR in the new value, shifted into position for this pin
+ * -------------------------------------------------------------------------- */
+void GPIO_Init(GPIO_Handle_t *pGPIOHandle)
+{
+ 8000314:	b480      	push	{r7}
+ 8000316:	b085      	sub	sp, #20
+ 8000318:	af00      	add	r7, sp, #0
+ 800031a:	6078      	str	r0, [r7, #4]
+    uint32_t temp = 0;
+ 800031c:	2300      	movs	r3, #0
+ 800031e:	60fb      	str	r3, [r7, #12]
+    uint8_t  pin  = pGPIOHandle->GPIO_PinConfig.GPIO_PinNumber;
+ 8000320:	687b      	ldr	r3, [r7, #4]
+ 8000322:	791b      	ldrb	r3, [r3, #4]
+ 8000324:	72fb      	strb	r3, [r7, #11]
+
+    /* ---- 1) MODE: 2 bits per pin in MODER (Input/Output/AltFn/Analog) ---- */
+    temp = (pGPIOHandle->GPIO_PinConfig.GPIO_PinMode << (2 * pin));
+ 8000326:	687b      	ldr	r3, [r7, #4]
+ 8000328:	795b      	ldrb	r3, [r3, #5]
+ 800032a:	461a      	mov	r2, r3
+ 800032c:	7afb      	ldrb	r3, [r7, #11]
+ 800032e:	005b      	lsls	r3, r3, #1
+ 8000330:	fa02 f303 	lsl.w	r3, r2, r3
+ 8000334:	60fb      	str	r3, [r7, #12]
+    pGPIOHandle->pGPIOx->MODER &= ~(0x3 << (2 * pin));   /* clear old value */
+ 8000336:	687b      	ldr	r3, [r7, #4]
+ 8000338:	681b      	ldr	r3, [r3, #0]
+ 800033a:	681a      	ldr	r2, [r3, #0]
+ 800033c:	7afb      	ldrb	r3, [r7, #11]
+ 800033e:	005b      	lsls	r3, r3, #1
+ 8000340:	2103      	movs	r1, #3
+ 8000342:	fa01 f303 	lsl.w	r3, r1, r3
+ 8000346:	43db      	mvns	r3, r3
+ 8000348:	4619      	mov	r1, r3
+ 800034a:	687b      	ldr	r3, [r7, #4]
+ 800034c:	681b      	ldr	r3, [r3, #0]
+ 800034e:	400a      	ands	r2, r1
+ 8000350:	601a      	str	r2, [r3, #0]
+    pGPIOHandle->pGPIOx->MODER |= temp;                  /* set new value   */
+ 8000352:	687b      	ldr	r3, [r7, #4]
+ 8000354:	681b      	ldr	r3, [r3, #0]
+ 8000356:	6819      	ldr	r1, [r3, #0]
+ 8000358:	687b      	ldr	r3, [r7, #4]
+ 800035a:	681b      	ldr	r3, [r3, #0]
+ 800035c:	68fa      	ldr	r2, [r7, #12]
+ 800035e:	430a      	orrs	r2, r1
+ 8000360:	601a      	str	r2, [r3, #0]
+
+    /* ---- 2) SPEED: 2 bits per pin in OSPEEDR ---- */
+    temp = (pGPIOHandle->GPIO_PinConfig.GPIO_PinSpeed << (2 * pin));
+ 8000362:	687b      	ldr	r3, [r7, #4]
+ 8000364:	799b      	ldrb	r3, [r3, #6]
+ 8000366:	461a      	mov	r2, r3
+ 8000368:	7afb      	ldrb	r3, [r7, #11]
+ 800036a:	005b      	lsls	r3, r3, #1
+ 800036c:	fa02 f303 	lsl.w	r3, r2, r3
+ 8000370:	60fb      	str	r3, [r7, #12]
+    pGPIOHandle->pGPIOx->OSPEEDR &= ~(0x3 << (2 * pin));
+ 8000372:	687b      	ldr	r3, [r7, #4]
+ 8000374:	681b      	ldr	r3, [r3, #0]
+ 8000376:	689a      	ldr	r2, [r3, #8]
+ 8000378:	7afb      	ldrb	r3, [r7, #11]
+ 800037a:	005b      	lsls	r3, r3, #1
+ 800037c:	2103      	movs	r1, #3
+ 800037e:	fa01 f303 	lsl.w	r3, r1, r3
+ 8000382:	43db      	mvns	r3, r3
+ 8000384:	4619      	mov	r1, r3
+ 8000386:	687b      	ldr	r3, [r7, #4]
+ 8000388:	681b      	ldr	r3, [r3, #0]
+ 800038a:	400a      	ands	r2, r1
+ 800038c:	609a      	str	r2, [r3, #8]
+    pGPIOHandle->pGPIOx->OSPEEDR |= temp;
+ 800038e:	687b      	ldr	r3, [r7, #4]
+ 8000390:	681b      	ldr	r3, [r3, #0]
+ 8000392:	6899      	ldr	r1, [r3, #8]
+ 8000394:	687b      	ldr	r3, [r7, #4]
+ 8000396:	681b      	ldr	r3, [r3, #0]
+ 8000398:	68fa      	ldr	r2, [r7, #12]
+ 800039a:	430a      	orrs	r2, r1
+ 800039c:	609a      	str	r2, [r3, #8]
+
+    /* ---- 3) PULL-UP / PULL-DOWN: 2 bits per pin in PUPDR ---- */
+    temp = (pGPIOHandle->GPIO_PinConfig.GPIO_PinPuPdControl << (2 * pin));
+ 800039e:	687b      	ldr	r3, [r7, #4]
+ 80003a0:	79db      	ldrb	r3, [r3, #7]
+ 80003a2:	461a      	mov	r2, r3
+ 80003a4:	7afb      	ldrb	r3, [r7, #11]
+ 80003a6:	005b      	lsls	r3, r3, #1
+ 80003a8:	fa02 f303 	lsl.w	r3, r2, r3
+ 80003ac:	60fb      	str	r3, [r7, #12]
+    pGPIOHandle->pGPIOx->PUPDR &= ~(0x3 << (2 * pin));
+ 80003ae:	687b      	ldr	r3, [r7, #4]
+ 80003b0:	681b      	ldr	r3, [r3, #0]
+ 80003b2:	68da      	ldr	r2, [r3, #12]
+ 80003b4:	7afb      	ldrb	r3, [r7, #11]
+ 80003b6:	005b      	lsls	r3, r3, #1
+ 80003b8:	2103      	movs	r1, #3
+ 80003ba:	fa01 f303 	lsl.w	r3, r1, r3
+ 80003be:	43db      	mvns	r3, r3
+ 80003c0:	4619      	mov	r1, r3
+ 80003c2:	687b      	ldr	r3, [r7, #4]
+ 80003c4:	681b      	ldr	r3, [r3, #0]
+ 80003c6:	400a      	ands	r2, r1
+ 80003c8:	60da      	str	r2, [r3, #12]
+    pGPIOHandle->pGPIOx->PUPDR |= temp;
+ 80003ca:	687b      	ldr	r3, [r7, #4]
+ 80003cc:	681b      	ldr	r3, [r3, #0]
+ 80003ce:	68d9      	ldr	r1, [r3, #12]
+ 80003d0:	687b      	ldr	r3, [r7, #4]
+ 80003d2:	681b      	ldr	r3, [r3, #0]
+ 80003d4:	68fa      	ldr	r2, [r7, #12]
+ 80003d6:	430a      	orrs	r2, r1
+ 80003d8:	60da      	str	r2, [r3, #12]
+
+    /* ---- 4) OUTPUT TYPE: 1 bit per pin in OTYPER (push-pull/open-drain) ----
+     * Only meaningful for output pins, but harmless to set for input pins. */
+    temp = (pGPIOHandle->GPIO_PinConfig.GPIO_PinOPType << pin);
+ 80003da:	687b      	ldr	r3, [r7, #4]
+ 80003dc:	7a1b      	ldrb	r3, [r3, #8]
+ 80003de:	461a      	mov	r2, r3
+ 80003e0:	7afb      	ldrb	r3, [r7, #11]
+ 80003e2:	fa02 f303 	lsl.w	r3, r2, r3
+ 80003e6:	60fb      	str	r3, [r7, #12]
+    pGPIOHandle->pGPIOx->OTYPER &= ~(0x1 << pin);
+ 80003e8:	687b      	ldr	r3, [r7, #4]
+ 80003ea:	681b      	ldr	r3, [r3, #0]
+ 80003ec:	685a      	ldr	r2, [r3, #4]
+ 80003ee:	7afb      	ldrb	r3, [r7, #11]
+ 80003f0:	2101      	movs	r1, #1
+ 80003f2:	fa01 f303 	lsl.w	r3, r1, r3
+ 80003f6:	43db      	mvns	r3, r3
+ 80003f8:	4619      	mov	r1, r3
+ 80003fa:	687b      	ldr	r3, [r7, #4]
+ 80003fc:	681b      	ldr	r3, [r3, #0]
+ 80003fe:	400a      	ands	r2, r1
+ 8000400:	605a      	str	r2, [r3, #4]
+    pGPIOHandle->pGPIOx->OTYPER |= temp;
+ 8000402:	687b      	ldr	r3, [r7, #4]
+ 8000404:	681b      	ldr	r3, [r3, #0]
+ 8000406:	6859      	ldr	r1, [r3, #4]
+ 8000408:	687b      	ldr	r3, [r7, #4]
+ 800040a:	681b      	ldr	r3, [r3, #0]
+ 800040c:	68fa      	ldr	r2, [r7, #12]
+ 800040e:	430a      	orrs	r2, r1
+ 8000410:	605a      	str	r2, [r3, #4]
+
+    /* ---- 5) ALTERNATE FUNCTION: 4 bits per pin, split across AFR[0]/AFR[1] ----
+     * Not used by this assignment (no UART/SPI/I2C pins), but included for
+     * completeness so the driver works if you ever need an alt-fn pin. */
+    if (pGPIOHandle->GPIO_PinConfig.GPIO_PinMode == GPIO_MODE_ALTFN)
+ 8000412:	687b      	ldr	r3, [r7, #4]
+ 8000414:	795b      	ldrb	r3, [r3, #5]
+ 8000416:	2b02      	cmp	r3, #2
+ 8000418:	d12f      	bne.n	800047a <GPIO_Init+0x166>
+    {
+        uint8_t afrIndex   = pin / 8;   /* 0 = AFRL (pins 0-7), 1 = AFRH (pins 8-15) */
+ 800041a:	7afb      	ldrb	r3, [r7, #11]
+ 800041c:	08db      	lsrs	r3, r3, #3
+ 800041e:	72bb      	strb	r3, [r7, #10]
+        uint8_t afrPos     = pin % 8;
+ 8000420:	7afb      	ldrb	r3, [r7, #11]
+ 8000422:	f003 0307 	and.w	r3, r3, #7
+ 8000426:	727b      	strb	r3, [r7, #9]
+
+        pGPIOHandle->pGPIOx->AFR[afrIndex] &= ~(0xF << (4 * afrPos));
+ 8000428:	687b      	ldr	r3, [r7, #4]
+ 800042a:	681b      	ldr	r3, [r3, #0]
+ 800042c:	7aba      	ldrb	r2, [r7, #10]
+ 800042e:	3208      	adds	r2, #8
+ 8000430:	f853 1022 	ldr.w	r1, [r3, r2, lsl #2]
+ 8000434:	7a7b      	ldrb	r3, [r7, #9]
+ 8000436:	009b      	lsls	r3, r3, #2
+ 8000438:	220f      	movs	r2, #15
+ 800043a:	fa02 f303 	lsl.w	r3, r2, r3
+ 800043e:	43db      	mvns	r3, r3
+ 8000440:	4618      	mov	r0, r3
+ 8000442:	687b      	ldr	r3, [r7, #4]
+ 8000444:	681b      	ldr	r3, [r3, #0]
+ 8000446:	7aba      	ldrb	r2, [r7, #10]
+ 8000448:	4001      	ands	r1, r0
+ 800044a:	3208      	adds	r2, #8
+ 800044c:	f843 1022 	str.w	r1, [r3, r2, lsl #2]
+        pGPIOHandle->pGPIOx->AFR[afrIndex] |= (pGPIOHandle->GPIO_PinConfig.GPIO_PinAltFunMode << (4 * afrPos));
+ 8000450:	687b      	ldr	r3, [r7, #4]
+ 8000452:	681b      	ldr	r3, [r3, #0]
+ 8000454:	7aba      	ldrb	r2, [r7, #10]
+ 8000456:	3208      	adds	r2, #8
+ 8000458:	f853 1022 	ldr.w	r1, [r3, r2, lsl #2]
+ 800045c:	687b      	ldr	r3, [r7, #4]
+ 800045e:	7a5b      	ldrb	r3, [r3, #9]
+ 8000460:	461a      	mov	r2, r3
+ 8000462:	7a7b      	ldrb	r3, [r7, #9]
+ 8000464:	009b      	lsls	r3, r3, #2
+ 8000466:	fa02 f303 	lsl.w	r3, r2, r3
+ 800046a:	4618      	mov	r0, r3
+ 800046c:	687b      	ldr	r3, [r7, #4]
+ 800046e:	681b      	ldr	r3, [r3, #0]
+ 8000470:	7aba      	ldrb	r2, [r7, #10]
+ 8000472:	4301      	orrs	r1, r0
+ 8000474:	3208      	adds	r2, #8
+ 8000476:	f843 1022 	str.w	r1, [r3, r2, lsl #2]
+    }
+}
+ 800047a:	bf00      	nop
+ 800047c:	3714      	adds	r7, #20
+ 800047e:	46bd      	mov	sp, r7
+ 8000480:	f85d 7b04 	ldr.w	r7, [sp], #4
+ 8000484:	4770      	bx	lr
+
+08000486 <GPIO_ReadFromInputPin>:
+ * GPIO_ReadFromInputPin()
+ * Reads the IDR (Input Data Register), shifts the bit for this pin down to
+ * bit 0, and masks off everything else -> returns 0 or 1.
+ * -------------------------------------------------------------------------- */
+uint8_t GPIO_ReadFromInputPin(GPIO_RegDef_t *pGPIOx, uint8_t PinNumber)
+{
+ 8000486:	b480      	push	{r7}
+ 8000488:	b085      	sub	sp, #20
+ 800048a:	af00      	add	r7, sp, #0
+ 800048c:	6078      	str	r0, [r7, #4]
+ 800048e:	460b      	mov	r3, r1
+ 8000490:	70fb      	strb	r3, [r7, #3]
+    uint8_t value = (uint8_t)((pGPIOx->IDR >> PinNumber) & 0x00000001);
+ 8000492:	687b      	ldr	r3, [r7, #4]
+ 8000494:	691a      	ldr	r2, [r3, #16]
+ 8000496:	78fb      	ldrb	r3, [r7, #3]
+ 8000498:	fa22 f303 	lsr.w	r3, r2, r3
+ 800049c:	b2db      	uxtb	r3, r3
+ 800049e:	f003 0301 	and.w	r3, r3, #1
+ 80004a2:	73fb      	strb	r3, [r7, #15]
+    return value;
+ 80004a4:	7bfb      	ldrb	r3, [r7, #15]
+}
+ 80004a6:	4618      	mov	r0, r3
+ 80004a8:	3714      	adds	r7, #20
+ 80004aa:	46bd      	mov	sp, r7
+ 80004ac:	f85d 7b04 	ldr.w	r7, [sp], #4
+ 80004b0:	4770      	bx	lr
+
+080004b2 <GPIO_WriteToOutputPin>:
+ * GPIO_WriteToOutputPin()
+ * Sets or clears a single bit in ODR (Output Data Register), leaving every
+ * other pin in that port untouched.
+ * -------------------------------------------------------------------------- */
+void GPIO_WriteToOutputPin(GPIO_RegDef_t *pGPIOx, uint8_t PinNumber, uint8_t Value)
+{
+ 80004b2:	b480      	push	{r7}
+ 80004b4:	b083      	sub	sp, #12
+ 80004b6:	af00      	add	r7, sp, #0
+ 80004b8:	6078      	str	r0, [r7, #4]
+ 80004ba:	460b      	mov	r3, r1
+ 80004bc:	70fb      	strb	r3, [r7, #3]
+ 80004be:	4613      	mov	r3, r2
+ 80004c0:	70bb      	strb	r3, [r7, #2]
+    if (Value == GPIO_PIN_SET)
+ 80004c2:	78bb      	ldrb	r3, [r7, #2]
+ 80004c4:	2b01      	cmp	r3, #1
+ 80004c6:	d109      	bne.n	80004dc <GPIO_WriteToOutputPin+0x2a>
+    {
+        pGPIOx->ODR |= (1 << PinNumber);
+ 80004c8:	687b      	ldr	r3, [r7, #4]
+ 80004ca:	695b      	ldr	r3, [r3, #20]
+ 80004cc:	78fa      	ldrb	r2, [r7, #3]
+ 80004ce:	2101      	movs	r1, #1
+ 80004d0:	fa01 f202 	lsl.w	r2, r1, r2
+ 80004d4:	431a      	orrs	r2, r3
+ 80004d6:	687b      	ldr	r3, [r7, #4]
+ 80004d8:	615a      	str	r2, [r3, #20]
+    }
+    else
+    {
+        pGPIOx->ODR &= ~(1 << PinNumber);
+    }
+}
+ 80004da:	e009      	b.n	80004f0 <GPIO_WriteToOutputPin+0x3e>
+        pGPIOx->ODR &= ~(1 << PinNumber);
+ 80004dc:	687b      	ldr	r3, [r7, #4]
+ 80004de:	695b      	ldr	r3, [r3, #20]
+ 80004e0:	78fa      	ldrb	r2, [r7, #3]
+ 80004e2:	2101      	movs	r1, #1
+ 80004e4:	fa01 f202 	lsl.w	r2, r1, r2
+ 80004e8:	43d2      	mvns	r2, r2
+ 80004ea:	401a      	ands	r2, r3
+ 80004ec:	687b      	ldr	r3, [r7, #4]
+ 80004ee:	615a      	str	r2, [r3, #20]
+}
+ 80004f0:	bf00      	nop
+ 80004f2:	370c      	adds	r7, #12
+ 80004f4:	46bd      	mov	sp, r7
+ 80004f6:	f85d 7b04 	ldr.w	r7, [sp], #4
+ 80004fa:	4770      	bx	lr
+
+080004fc <GPIO_ToggleOutputPin>:
+ * GPIO_ToggleOutputPin()
+ * Flips a single output pin: XOR-ing a bit with 1 turns a 0 into a 1 and
+ * a 1 into a 0, which is exactly "toggle".
+ * -------------------------------------------------------------------------- */
+void GPIO_ToggleOutputPin(GPIO_RegDef_t *pGPIOx, uint8_t PinNumber)
+{
+ 80004fc:	b480      	push	{r7}
+ 80004fe:	b083      	sub	sp, #12
+ 8000500:	af00      	add	r7, sp, #0
+ 8000502:	6078      	str	r0, [r7, #4]
+ 8000504:	460b      	mov	r3, r1
+ 8000506:	70fb      	strb	r3, [r7, #3]
+    pGPIOx->ODR ^= (1 << PinNumber);
+ 8000508:	687b      	ldr	r3, [r7, #4]
+ 800050a:	695b      	ldr	r3, [r3, #20]
+ 800050c:	78fa      	ldrb	r2, [r7, #3]
+ 800050e:	2101      	movs	r1, #1
+ 8000510:	fa01 f202 	lsl.w	r2, r1, r2
+ 8000514:	405a      	eors	r2, r3
+ 8000516:	687b      	ldr	r3, [r7, #4]
+ 8000518:	615a      	str	r2, [r3, #20]
+}
+ 800051a:	bf00      	nop
+ 800051c:	370c      	adds	r7, #12
+ 800051e:	46bd      	mov	sp, r7
+ 8000520:	f85d 7b04 	ldr.w	r7, [sp], #4
+ 8000524:	4770      	bx	lr
+
+08000526 <delay_ms>:
+ * The inner-loop count is a rough calibration for the F401's default
+ * boot clock (16 MHz HSI, since we never touch the clock tree). If your
+ * blink timing looks off on a stopwatch, adjust this constant.
+ * --------------------------------------------------------------------- */
+static void delay_ms(uint32_t ms)
+{
+ 8000526:	b480      	push	{r7}
+ 8000528:	b085      	sub	sp, #20
+ 800052a:	af00      	add	r7, sp, #0
+ 800052c:	6078      	str	r0, [r7, #4]
+    for (uint32_t i = 0; i < ms; i++)
+ 800052e:	2300      	movs	r3, #0
+ 8000530:	60fb      	str	r3, [r7, #12]
+ 8000532:	e00d      	b.n	8000550 <delay_ms+0x2a>
+    {
+        for (uint32_t j = 0; j < 1600; j++)
+ 8000534:	2300      	movs	r3, #0
+ 8000536:	60bb      	str	r3, [r7, #8]
+ 8000538:	e003      	b.n	8000542 <delay_ms+0x1c>
+        {
+            __asm("NOP");   /* stops the compiler optimizing the loop away */
+ 800053a:	bf00      	nop
+        for (uint32_t j = 0; j < 1600; j++)
+ 800053c:	68bb      	ldr	r3, [r7, #8]
+ 800053e:	3301      	adds	r3, #1
+ 8000540:	60bb      	str	r3, [r7, #8]
+ 8000542:	68bb      	ldr	r3, [r7, #8]
+ 8000544:	f5b3 6fc8 	cmp.w	r3, #1600	@ 0x640
+ 8000548:	d3f7      	bcc.n	800053a <delay_ms+0x14>
+    for (uint32_t i = 0; i < ms; i++)
+ 800054a:	68fb      	ldr	r3, [r7, #12]
+ 800054c:	3301      	adds	r3, #1
+ 800054e:	60fb      	str	r3, [r7, #12]
+ 8000550:	68fa      	ldr	r2, [r7, #12]
+ 8000552:	687b      	ldr	r3, [r7, #4]
+ 8000554:	429a      	cmp	r2, r3
+ 8000556:	d3ed      	bcc.n	8000534 <delay_ms+0xe>
+        }
+    }
+}
+ 8000558:	bf00      	nop
+ 800055a:	bf00      	nop
+ 800055c:	3714      	adds	r7, #20
+ 800055e:	46bd      	mov	sp, r7
+ 8000560:	f85d 7b04 	ldr.w	r7, [sp], #4
+ 8000564:	4770      	bx	lr
+	...
+
+08000568 <Button_Init>:
+ * Button_Init() - PC13 as digital input.
+ * No internal pull-up requested: B1 already has an external pull-up on
+ * the Nucleo board (pressed = pin reads LOW, idle = HIGH).
+ * --------------------------------------------------------------------- */
+static void Button_Init(void)
+{
+ 8000568:	b580      	push	{r7, lr}
+ 800056a:	b084      	sub	sp, #16
+ 800056c:	af00      	add	r7, sp, #0
+    GPIO_Handle_t btn;
+
+    btn.pGPIOx = BTN_PORT;
+ 800056e:	4b0b      	ldr	r3, [pc, #44]	@ (800059c <Button_Init+0x34>)
+ 8000570:	607b      	str	r3, [r7, #4]
+    btn.GPIO_PinConfig.GPIO_PinNumber      = BTN_PIN;
+ 8000572:	230d      	movs	r3, #13
+ 8000574:	723b      	strb	r3, [r7, #8]
+    btn.GPIO_PinConfig.GPIO_PinMode        = GPIO_MODE_IN;
+ 8000576:	2300      	movs	r3, #0
+ 8000578:	727b      	strb	r3, [r7, #9]
+    btn.GPIO_PinConfig.GPIO_PinSpeed       = GPIO_SPEED_FAST;
+ 800057a:	2302      	movs	r3, #2
+ 800057c:	72bb      	strb	r3, [r7, #10]
+    btn.GPIO_PinConfig.GPIO_PinPuPdControl = GPIO_NO_PUPD;
+ 800057e:	2300      	movs	r3, #0
+ 8000580:	72fb      	strb	r3, [r7, #11]
+
+    GPIO_PeriClockControl(BTN_PORT, ENABLE);   /* turn on GPIOC's clock first */
+ 8000582:	2101      	movs	r1, #1
+ 8000584:	4805      	ldr	r0, [pc, #20]	@ (800059c <Button_Init+0x34>)
+ 8000586:	f7ff fe25 	bl	80001d4 <GPIO_PeriClockControl>
+    GPIO_Init(&btn);
+ 800058a:	1d3b      	adds	r3, r7, #4
+ 800058c:	4618      	mov	r0, r3
+ 800058e:	f7ff fec1 	bl	8000314 <GPIO_Init>
+}
+ 8000592:	bf00      	nop
+ 8000594:	3710      	adds	r7, #16
+ 8000596:	46bd      	mov	sp, r7
+ 8000598:	bd80      	pop	{r7, pc}
+ 800059a:	bf00      	nop
+ 800059c:	40020800 	.word	0x40020800
+
+080005a0 <LED_Init>:
+/* ---------------------------------------------------------------------
+ * LED_Init() - configure any pin as a push-pull digital output.
+ * Reused for the onboard LED and both external LEDs.
+ * --------------------------------------------------------------------- */
+static void LED_Init(GPIO_RegDef_t *port, uint8_t pin)
+{
+ 80005a0:	b580      	push	{r7, lr}
+ 80005a2:	b086      	sub	sp, #24
+ 80005a4:	af00      	add	r7, sp, #0
+ 80005a6:	6078      	str	r0, [r7, #4]
+ 80005a8:	460b      	mov	r3, r1
+ 80005aa:	70fb      	strb	r3, [r7, #3]
+    GPIO_Handle_t led;
+
+    led.pGPIOx = port;
+ 80005ac:	687b      	ldr	r3, [r7, #4]
+ 80005ae:	60fb      	str	r3, [r7, #12]
+    led.GPIO_PinConfig.GPIO_PinNumber      = pin;
+ 80005b0:	78fb      	ldrb	r3, [r7, #3]
+ 80005b2:	743b      	strb	r3, [r7, #16]
+    led.GPIO_PinConfig.GPIO_PinMode        = GPIO_MODE_OUT;
+ 80005b4:	2301      	movs	r3, #1
+ 80005b6:	747b      	strb	r3, [r7, #17]
+    led.GPIO_PinConfig.GPIO_PinSpeed       = GPIO_SPEED_FAST;
+ 80005b8:	2302      	movs	r3, #2
+ 80005ba:	74bb      	strb	r3, [r7, #18]
+    led.GPIO_PinConfig.GPIO_PinOPType      = GPIO_OP_TYPE_PP;
+ 80005bc:	2300      	movs	r3, #0
+ 80005be:	753b      	strb	r3, [r7, #20]
+    led.GPIO_PinConfig.GPIO_PinPuPdControl = GPIO_NO_PUPD;
+ 80005c0:	2300      	movs	r3, #0
+ 80005c2:	74fb      	strb	r3, [r7, #19]
+
+    GPIO_PeriClockControl(port, ENABLE);       /* turn on that port's clock first */
+ 80005c4:	2101      	movs	r1, #1
+ 80005c6:	6878      	ldr	r0, [r7, #4]
+ 80005c8:	f7ff fe04 	bl	80001d4 <GPIO_PeriClockControl>
+    GPIO_Init(&led);
+ 80005cc:	f107 030c 	add.w	r3, r7, #12
+ 80005d0:	4618      	mov	r0, r3
+ 80005d2:	f7ff fe9f 	bl	8000314 <GPIO_Init>
+}
+ 80005d6:	bf00      	nop
+ 80005d8:	3718      	adds	r7, #24
+ 80005da:	46bd      	mov	sp, r7
+ 80005dc:	bd80      	pop	{r7, pc}
+	...
+
+080005e0 <check_button_and_toggle>:
+ * B1 is active LOW. We toggle LD2 only on the falling edge (the instant
+ * it's first pressed), then debounce with a short delay + re-check, so
+ * one physical press = exactly one toggle, no flicker / double counting.
+ * --------------------------------------------------------------------- */
+static void check_button_and_toggle(uint8_t *pLastButtonState)
+{
+ 80005e0:	b580      	push	{r7, lr}
+ 80005e2:	b084      	sub	sp, #16
+ 80005e4:	af00      	add	r7, sp, #0
+ 80005e6:	6078      	str	r0, [r7, #4]
+    uint8_t currentState = GPIO_ReadFromInputPin(BTN_PORT, BTN_PIN);
+ 80005e8:	210d      	movs	r1, #13
+ 80005ea:	4810      	ldr	r0, [pc, #64]	@ (800062c <check_button_and_toggle+0x4c>)
+ 80005ec:	f7ff ff4b 	bl	8000486 <GPIO_ReadFromInputPin>
+ 80005f0:	4603      	mov	r3, r0
+ 80005f2:	73fb      	strb	r3, [r7, #15]
+
+    if (currentState == 0 && *pLastButtonState == 1)
+ 80005f4:	7bfb      	ldrb	r3, [r7, #15]
+ 80005f6:	2b00      	cmp	r3, #0
+ 80005f8:	d111      	bne.n	800061e <check_button_and_toggle+0x3e>
+ 80005fa:	687b      	ldr	r3, [r7, #4]
+ 80005fc:	781b      	ldrb	r3, [r3, #0]
+ 80005fe:	2b01      	cmp	r3, #1
+ 8000600:	d10d      	bne.n	800061e <check_button_and_toggle+0x3e>
+    {
+        delay_ms(20);   /* debounce settle time */
+ 8000602:	2014      	movs	r0, #20
+ 8000604:	f7ff ff8f 	bl	8000526 <delay_ms>
+        if (GPIO_ReadFromInputPin(BTN_PORT, BTN_PIN) == 0)
+ 8000608:	210d      	movs	r1, #13
+ 800060a:	4808      	ldr	r0, [pc, #32]	@ (800062c <check_button_and_toggle+0x4c>)
+ 800060c:	f7ff ff3b 	bl	8000486 <GPIO_ReadFromInputPin>
+ 8000610:	4603      	mov	r3, r0
+ 8000612:	2b00      	cmp	r3, #0
+ 8000614:	d103      	bne.n	800061e <check_button_and_toggle+0x3e>
+        {
+            GPIO_ToggleOutputPin(LED_ONBOARD_PORT, LED_ONBOARD_PIN);
+ 8000616:	2105      	movs	r1, #5
+ 8000618:	4805      	ldr	r0, [pc, #20]	@ (8000630 <check_button_and_toggle+0x50>)
+ 800061a:	f7ff ff6f 	bl	80004fc <GPIO_ToggleOutputPin>
+        }
+    }
+    *pLastButtonState = currentState;
+ 800061e:	687b      	ldr	r3, [r7, #4]
+ 8000620:	7bfa      	ldrb	r2, [r7, #15]
+ 8000622:	701a      	strb	r2, [r3, #0]
+}
+ 8000624:	bf00      	nop
+ 8000626:	3710      	adds	r7, #16
+ 8000628:	46bd      	mov	sp, r7
+ 800062a:	bd80      	pop	{r7, pc}
+ 800062c:	40020800 	.word	0x40020800
+ 8000630:	40020000 	.word	0x40020000
+
+08000634 <main>:
+
+int main(void)
+{
+ 8000634:	b580      	push	{r7, lr}
+ 8000636:	b082      	sub	sp, #8
+ 8000638:	af00      	add	r7, sp, #0
+    /* ---- One-time setup: clocks + pin modes, all via our own driver ---- */
+    Button_Init();
+ 800063a:	f7ff ff95 	bl	8000568 <Button_Init>
+    LED_Init(LED_ONBOARD_PORT, LED_ONBOARD_PIN);
+ 800063e:	2105      	movs	r1, #5
+ 8000640:	481f      	ldr	r0, [pc, #124]	@ (80006c0 <main+0x8c>)
+ 8000642:	f7ff ffad 	bl	80005a0 <LED_Init>
+    LED_Init(LED1_PORT, LED1_PIN);
+ 8000646:	2106      	movs	r1, #6
+ 8000648:	481d      	ldr	r0, [pc, #116]	@ (80006c0 <main+0x8c>)
+ 800064a:	f7ff ffa9 	bl	80005a0 <LED_Init>
+    LED_Init(LED2_PORT, LED2_PIN);
+ 800064e:	2107      	movs	r1, #7
+ 8000650:	481b      	ldr	r0, [pc, #108]	@ (80006c0 <main+0x8c>)
+ 8000652:	f7ff ffa5 	bl	80005a0 <LED_Init>
+
+    /* Known starting state */
+    GPIO_WriteToOutputPin(LED_ONBOARD_PORT, LED_ONBOARD_PIN, GPIO_PIN_RESET);
+ 8000656:	2200      	movs	r2, #0
+ 8000658:	2105      	movs	r1, #5
+ 800065a:	4819      	ldr	r0, [pc, #100]	@ (80006c0 <main+0x8c>)
+ 800065c:	f7ff ff29 	bl	80004b2 <GPIO_WriteToOutputPin>
+    GPIO_WriteToOutputPin(LED1_PORT, LED1_PIN, GPIO_PIN_SET);
+ 8000660:	2201      	movs	r2, #1
+ 8000662:	2106      	movs	r1, #6
+ 8000664:	4816      	ldr	r0, [pc, #88]	@ (80006c0 <main+0x8c>)
+ 8000666:	f7ff ff24 	bl	80004b2 <GPIO_WriteToOutputPin>
+    GPIO_WriteToOutputPin(LED2_PORT, LED2_PIN, GPIO_PIN_RESET);
+ 800066a:	2200      	movs	r2, #0
+ 800066c:	2107      	movs	r1, #7
+ 800066e:	4814      	ldr	r0, [pc, #80]	@ (80006c0 <main+0x8c>)
+ 8000670:	f7ff ff1f 	bl	80004b2 <GPIO_WriteToOutputPin>
+
+    uint8_t lastButtonState = 1;   /* B1 idles HIGH (released) */
+ 8000674:	2301      	movs	r3, #1
+ 8000676:	71fb      	strb	r3, [r7, #7]
+
+    while (1)
+    {
+        /* ---- Task 1: poll the button every pass ---- */
+        check_button_and_toggle(&lastButtonState);
+ 8000678:	1dfb      	adds	r3, r7, #7
+ 800067a:	4618      	mov	r0, r3
+ 800067c:	f7ff ffb0 	bl	80005e0 <check_button_and_toggle>
+         * Half 1: LED1 on, LED2 off, hold 250 ms
+         * Half 2: LED1 off, LED2 on, hold 250 ms
+         * Button re-checked between halves so it stays responsive
+         * (worst case ~250 ms) without needing interrupts/timers.
+         */
+        GPIO_WriteToOutputPin(LED1_PORT, LED1_PIN, GPIO_PIN_SET);
+ 8000680:	2201      	movs	r2, #1
+ 8000682:	2106      	movs	r1, #6
+ 8000684:	480e      	ldr	r0, [pc, #56]	@ (80006c0 <main+0x8c>)
+ 8000686:	f7ff ff14 	bl	80004b2 <GPIO_WriteToOutputPin>
+        GPIO_WriteToOutputPin(LED2_PORT, LED2_PIN, GPIO_PIN_RESET);
+ 800068a:	2200      	movs	r2, #0
+ 800068c:	2107      	movs	r1, #7
+ 800068e:	480c      	ldr	r0, [pc, #48]	@ (80006c0 <main+0x8c>)
+ 8000690:	f7ff ff0f 	bl	80004b2 <GPIO_WriteToOutputPin>
+        delay_ms(250);
+ 8000694:	20fa      	movs	r0, #250	@ 0xfa
+ 8000696:	f7ff ff46 	bl	8000526 <delay_ms>
+
+        check_button_and_toggle(&lastButtonState);
+ 800069a:	1dfb      	adds	r3, r7, #7
+ 800069c:	4618      	mov	r0, r3
+ 800069e:	f7ff ff9f 	bl	80005e0 <check_button_and_toggle>
+
+        GPIO_WriteToOutputPin(LED1_PORT, LED1_PIN, GPIO_PIN_RESET);
+ 80006a2:	2200      	movs	r2, #0
+ 80006a4:	2106      	movs	r1, #6
+ 80006a6:	4806      	ldr	r0, [pc, #24]	@ (80006c0 <main+0x8c>)
+ 80006a8:	f7ff ff03 	bl	80004b2 <GPIO_WriteToOutputPin>
+        GPIO_WriteToOutputPin(LED2_PORT, LED2_PIN, GPIO_PIN_SET);
+ 80006ac:	2201      	movs	r2, #1
+ 80006ae:	2107      	movs	r1, #7
+ 80006b0:	4803      	ldr	r0, [pc, #12]	@ (80006c0 <main+0x8c>)
+ 80006b2:	f7ff fefe 	bl	80004b2 <GPIO_WriteToOutputPin>
+        delay_ms(250);
+ 80006b6:	20fa      	movs	r0, #250	@ 0xfa
+ 80006b8:	f7ff ff35 	bl	8000526 <delay_ms>
+        check_button_and_toggle(&lastButtonState);
+ 80006bc:	bf00      	nop
+ 80006be:	e7db      	b.n	8000678 <main+0x44>
+ 80006c0:	40020000 	.word	0x40020000
+
+080006c4 <Reset_Handler>:
+
+  .section .text.Reset_Handler
+  .weak Reset_Handler
+  .type Reset_Handler, %function
+Reset_Handler:
+  ldr   r0, =_estack
+ 80006c4:	480d      	ldr	r0, [pc, #52]	@ (80006fc <LoopForever+0x2>)
+  mov   sp, r0          /* set stack pointer */
+ 80006c6:	4685      	mov	sp, r0
+/* Call the clock system initialization function.*/
+  bl  SystemInit
+ 80006c8:	f3af 8000 	nop.w
+
+/* Copy the data segment initializers from flash to SRAM */
+  ldr r0, =_sdata
+ 80006cc:	480c      	ldr	r0, [pc, #48]	@ (8000700 <LoopForever+0x6>)
+  ldr r1, =_edata
+ 80006ce:	490d      	ldr	r1, [pc, #52]	@ (8000704 <LoopForever+0xa>)
+  ldr r2, =_sidata
+ 80006d0:	4a0d      	ldr	r2, [pc, #52]	@ (8000708 <LoopForever+0xe>)
+  movs r3, #0
+ 80006d2:	2300      	movs	r3, #0
+  b LoopCopyDataInit
+ 80006d4:	e002      	b.n	80006dc <LoopCopyDataInit>
+
+080006d6 <CopyDataInit>:
+
+CopyDataInit:
+  ldr r4, [r2, r3]
+ 80006d6:	58d4      	ldr	r4, [r2, r3]
+  str r4, [r0, r3]
+ 80006d8:	50c4      	str	r4, [r0, r3]
+  adds r3, r3, #4
+ 80006da:	3304      	adds	r3, #4
+
+080006dc <LoopCopyDataInit>:
+
+LoopCopyDataInit:
+  adds r4, r0, r3
+ 80006dc:	18c4      	adds	r4, r0, r3
+  cmp r4, r1
+ 80006de:	428c      	cmp	r4, r1
+  bcc CopyDataInit
+ 80006e0:	d3f9      	bcc.n	80006d6 <CopyDataInit>
+
+/* Zero fill the bss segment. */
+  ldr r2, =_sbss
+ 80006e2:	4a0a      	ldr	r2, [pc, #40]	@ (800070c <LoopForever+0x12>)
+  ldr r4, =_ebss
+ 80006e4:	4c0a      	ldr	r4, [pc, #40]	@ (8000710 <LoopForever+0x16>)
+  movs r3, #0
+ 80006e6:	2300      	movs	r3, #0
+  b LoopFillZerobss
+ 80006e8:	e001      	b.n	80006ee <LoopFillZerobss>
+
+080006ea <FillZerobss>:
+
+FillZerobss:
+  str  r3, [r2]
+ 80006ea:	6013      	str	r3, [r2, #0]
+  adds r2, r2, #4
+ 80006ec:	3204      	adds	r2, #4
+
+080006ee <LoopFillZerobss>:
+
+LoopFillZerobss:
+  cmp r2, r4
+ 80006ee:	42a2      	cmp	r2, r4
+  bcc FillZerobss
+ 80006f0:	d3fb      	bcc.n	80006ea <FillZerobss>
+
+
+/* Call static constructors */
+  bl __libc_init_array
+ 80006f2:	f000 f811 	bl	8000718 <__libc_init_array>
+/* Call the application's entry point.*/
+
+  bl main
+ 80006f6:	f7ff ff9d 	bl	8000634 <main>
+
+080006fa <LoopForever>:
+
+LoopForever:
+  b LoopForever
+ 80006fa:	e7fe      	b.n	80006fa <LoopForever>
+  ldr   r0, =_estack
+ 80006fc:	20018000 	.word	0x20018000
+  ldr r0, =_sdata
+ 8000700:	20000000 	.word	0x20000000
+  ldr r1, =_edata
+ 8000704:	20000000 	.word	0x20000000
+  ldr r2, =_sidata
+ 8000708:	08000780 	.word	0x08000780
+  ldr r2, =_sbss
+ 800070c:	20000000 	.word	0x20000000
+  ldr r4, =_ebss
+ 8000710:	2000001c 	.word	0x2000001c
+
+08000714 <ADC_IRQHandler>:
+ * @retval : None
+*/
+  .section .text.Default_Handler,"ax",%progbits
+Default_Handler:
+Infinite_Loop:
+  b Infinite_Loop
+ 8000714:	e7fe      	b.n	8000714 <ADC_IRQHandler>
+	...
+
+08000718 <__libc_init_array>:
+ 8000718:	b570      	push	{r4, r5, r6, lr}
+ 800071a:	4b0d      	ldr	r3, [pc, #52]	@ (8000750 <__libc_init_array+0x38>)
+ 800071c:	4d0d      	ldr	r5, [pc, #52]	@ (8000754 <__libc_init_array+0x3c>)
+ 800071e:	1b5b      	subs	r3, r3, r5
+ 8000720:	109c      	asrs	r4, r3, #2
+ 8000722:	2600      	movs	r6, #0
+ 8000724:	42a6      	cmp	r6, r4
+ 8000726:	d109      	bne.n	800073c <__libc_init_array+0x24>
+ 8000728:	f000 f81a 	bl	8000760 <_init>
+ 800072c:	4d0a      	ldr	r5, [pc, #40]	@ (8000758 <__libc_init_array+0x40>)
+ 800072e:	4b0b      	ldr	r3, [pc, #44]	@ (800075c <__libc_init_array+0x44>)
+ 8000730:	1b5b      	subs	r3, r3, r5
+ 8000732:	109c      	asrs	r4, r3, #2
+ 8000734:	2600      	movs	r6, #0
+ 8000736:	42a6      	cmp	r6, r4
+ 8000738:	d105      	bne.n	8000746 <__libc_init_array+0x2e>
+ 800073a:	bd70      	pop	{r4, r5, r6, pc}
+ 800073c:	f855 3b04 	ldr.w	r3, [r5], #4
+ 8000740:	4798      	blx	r3
+ 8000742:	3601      	adds	r6, #1
+ 8000744:	e7ee      	b.n	8000724 <__libc_init_array+0xc>
+ 8000746:	f855 3b04 	ldr.w	r3, [r5], #4
+ 800074a:	4798      	blx	r3
+ 800074c:	3601      	adds	r6, #1
+ 800074e:	e7f2      	b.n	8000736 <__libc_init_array+0x1e>
+ 8000750:	08000778 	.word	0x08000778
+ 8000754:	08000778 	.word	0x08000778
+ 8000758:	08000778 	.word	0x08000778
+ 800075c:	0800077c 	.word	0x0800077c
+
+08000760 <_init>:
+ 8000760:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 8000762:	bf00      	nop
+ 8000764:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 8000766:	bc08      	pop	{r3}
+ 8000768:	469e      	mov	lr, r3
+ 800076a:	4770      	bx	lr
+
+0800076c <_fini>:
+ 800076c:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 800076e:	bf00      	nop
+ 8000770:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 8000772:	bc08      	pop	{r3}
+ 8000774:	469e      	mov	lr, r3
+ 8000776:	4770      	bx	lr
